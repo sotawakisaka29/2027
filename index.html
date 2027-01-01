@@ -1,0 +1,47 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AA年賀状メーカー 2027</title>
+<link rel="stylesheet" href="style.css">
+<header><div><b>◆ 平成インターネット倶楽部</b><nav><button id="help">使い方</button> ｜ <button id="sound">♪ 効果音 OFF</button></nav></div></header>
+<main>
+<section class="mast"><canvas id="logo" width="24" height="21" aria-label="羊"></canvas><h1>AA年賀状メーカー <i>2027</i></h1>
+<aside>あなたは <strong id="count"></strong> 人目の訪問者です<br><small>※この端末のみ　<span>キリ番踏み逃げ禁止！</span></small></aside></section>
+<div class="news"><b>管理人からのお知らせ</b><div><span><em>NEW!</em> あけましておめでとうございます！　写真をAAにして年賀状を作ろう！　2027年もよろしくお願いします m(_ _)m</span></div></div>
+<div class="layout">
+<article>
+<h2 contenteditable="true" id="title" title="クリックして編集">【謹賀新年】2027年なのでAA作ってみた</h2>
+<div class="meta"><span>2027年01月01日 00:00 投稿風</span><span>再生 <b id="views">1</b>　コメント <b id="total"></b>　<small>端末内</small></span></div>
+<div class="player"><canvas width="1440" height="810" id="screen"></canvas>
+<div class="controls"><button id="play" aria-label="再生／一時停止">Ⅱ</button><button id="stop" aria-label="停止">■</button><input id="seek" type="range" min="0" max="16" step=".01" aria-label="シーク"><output id="time"></output><button id="toggle" title="コメント表示切替">▣ ON</button><button id="full" aria-label="全画面">⛶</button></div>
+</div>
+<form id="post"><button id="prefs" type="button" title="コメント設定">A ▾</button><input aria-label="コメント" id="msg" placeholder="コメントを入力してみる..." required maxlength="80"><button>コメントする</button></form>
+<div id="options" hidden><label>色 <input id="ink" type="color" value="#ffffff"></label><label>文字サイズ<select id="size"><option value="36">小</option><option value="50" selected>中</option><option value="72">大</option></select></label><label>位置<select id="pos"><option>スクロール</option><option>上部固定</option><option>下部固定</option></select></label><label>速度<select id="speed"><option value=".6">遅い</option><option value="1" selected>標準</option><option value="1.6">速い</option></select></label></div>
+</article>
+<section class="panel"><h3><span>⚙</span> AA作成ツール</h3>
+<div class="tabs"><button class="active" id="normal">通常モード</button><button id="pro">職人モード</button></div>
+<div class="inside">
+<h4><b>1</b> 画像を選ぶ</h4>
+<button id="drop"><svg width="32" height="26" viewBox="0 0 32 26" fill="currentColor"><path fill-rule="evenodd" d="M0 0H32V26H0ZM2 2V24H30V2Z"/><circle cx="23" cy="8" r="3"/><path d="M4 22L12 9L19 18L23 14L28 22Z"/></svg>画像を投入する<small>タップ・クリック または ドラッグ＆ドロップ</small></button><input type="file" id="file" accept="image/*" hidden>
+<div class="sample"><span id="filename">サンプル画像を使用中</span><button id="reset">サンプルに戻す</button></div>
+<canvas id="monitor" width="720" height="405" aria-label="調整中のプレビュー"></canvas>
+<h4><b>2</b> AAを調整する</h4>
+<label>文字セット<select id="chars"></select></label>
+<label>文字の細かさ<input type="range" id="density" min="45" max="240" value="180"><output></output></label>
+<label>明るさ<input type="range" id="light" min="-80" max="80" value="0"><output></output></label>
+<label>カラー<select id="color"><option>フルカラー</option><option>モノクロ</option><option>単色</option></select><input type="color" id="tone" value="#aaff55" hidden></label>
+<div id="expert" hidden>
+<label>独自文字列<input id="custom" placeholder="暗い順に入力"></label>
+<textarea id="edit" rows="6" aria-label="AA直接編集" wrap="off"></textarea><small>上の変換設定を変更するとAAを再生成します。</small>
+<label>装飾文字<input id="stamp" list="faces" placeholder="自由に入力"><datalist id="faces"><option>＼(^o^)／</option><option>ｷﾀ━━━━(ﾟ∀ﾟ)━━━━!!</option><option>☆彡</option><option>あけおめことよろ</option></datalist></label>
+<label>色・サイズ<input id="paint" type="color" value="#ffcc00"><input id="scale" type="range" min="15" max="160" value="64"></label>
+<label>横位置<input id="x" type="range" max="1440" value="720"></label><label>縦位置<input id="y" type="range" max="810" value="650"></label>
+<button id="add">装飾を確定</button> <button id="undo">ひとつ戻す</button>
+</div>
+<h4><b>3</b> 作品を保存する</h4>
+<label><input type="checkbox" checked id="include"> コメントを含める</label>
+<button id="save">⬇　年賀状を保存する</button>
+<center>PNG形式 ／ 1440 × 810 px</center>
+</div></section></div>
+<section class="gallery"><h3><span>▦</span> 年賀状テンプレート <small>全10種類</small></h3><div id="cards"></div></section>
+<footer>★ リンクフリー ★　｜　推奨環境　最新版ブラウザ　｜　画像は端末内で処理されます</footer>
+</main>
+<dialog id="guide"><h3>AA年賀状メーカーの使い方</h3><p>① 写真を投入して文字の細かさや明るさを調整します。作品名もクリックで変更できます。</p><p>② 下のテンプレートを選び、A ボタンで色・位置・速度を設定してコメントを投稿。サンプルコメントと投稿はこのページ内だけで再生されます。</p><p>③ 好きな瞬間に一時停止してPNG保存。AAは完成した状態で保存されます。</p><p>職人モードではAAの直接編集や文字の重ね置きもできます。</p><form method="dialog"><button>閉じる</button></form></dialog>
+<script src="app.js"></script></html>
